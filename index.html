@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="0; url=./web/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseGuard QNX | Medical Oscilloscope Telemetry Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pg-bg: #0D1113;
+      --pg-accent: #18C99E;
+      --pg-ink: #EDF4F2;
+    }
+    body {
+      margin: 0;
+      padding: 34px 21px;
+      min-height: 100dvh;
+      background-color: var(--pg-bg);
+      background-image: radial-gradient(circle at 20% 20%, rgba(24, 201, 158, 0.12), transparent 52%);
+      color: var(--pg-ink);
+      font-family: "Space Grotesk", sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    .pg-launch {
+      max-width: 560px;
+      padding: 21px 34px;
+      border: 1px solid rgba(237, 244, 242, 0.14);
+      border-radius: 13px;
+      background: #13191C;
+    }
+    .pg-launch h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.5rem;
+    }
+    .pg-launch p {
+      margin: 0 0 13px 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem;
+      color: #98ADA8;
+    }
+    .pg-launch a {
+      color: var(--pg-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .pg-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pg-accent);
+      margin-right: 8px;
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+  </style>
+  <script>window.location.replace("./web/");</script>
+</head>
+<body>
+  <main class="pg-launch">
+    <h1><span class="pg-dot"></span>PulseGuard QNX v2.0</h1>
+    <p>Deterministic QNX Neutrino 8.0 Medical Infusion and 6-DOF Surgical Cobot Watchdog.</p>
+    <a href="./web/">Launch Medical Oscilloscope Console</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,803 @@
+{
+  "schema_version": "2.0.0",
+  "project": "pulseguard-qnx",
+  "generated_at_utc": "2026-12-13T11:28:43Z",
+  "passed": true,
+  "headline_metrics": {
+    "c_binary_cycles": 10000,
+    "c_binary_p50_us": 0.102,
+    "c_binary_p95_us": 0.129,
+    "c_binary_p99_us": 0.14,
+    "c_binary_p9999_us": 6.175,
+    "c_binary_max_us": 7.583,
+    "c_binary_deadline_misses": 0,
+    "pi_enabled_max_us": 26.731,
+    "pi_disabled_max_us": 808.07,
+    "pi_inversion_delta_us": 781.339,
+    "pi_speedup_ratio": 30.23,
+    "storm_cycles": 10500,
+    "storm_p50_us": 142.029,
+    "storm_p95_us": 159.903,
+    "storm_p99_us": 177.522,
+    "adversarial_fault_total": 40,
+    "adversarial_fault_recall": 1.0,
+    "adversarial_cutoff_p99_us": 180.619,
+    "cutoff_budget_us": 250.0
+  },
+  "c_binary_empirical_sweep": {
+    "nominal_10k": {
+      "runtime": "POSIX_RT_SANDBOX",
+      "cycles": 10000,
+      "prio_inherit": true,
+      "min_latency_us": 0.084,
+      "mean_latency_us": 0.106,
+      "p50_latency_us": 0.102,
+      "p95_latency_us": 0.129,
+      "p99_latency_us": 0.14,
+      "p9999_latency_us": 6.175,
+      "max_latency_us": 7.583,
+      "fault_trip_us": 0.0,
+      "inversion_delay_us": 0.0,
+      "deadline_us": 500.0,
+      "cutoff_budget_us": 250.0,
+      "deadline_misses": 0,
+      "fault_count": 0,
+      "torque_faults": 0,
+      "infusion_faults": 0,
+      "occlusion_faults": 0,
+      "velocity_faults": 0,
+      "qnx_ipc_pulses_verified": 0,
+      "last_safe_halt": false,
+      "verified_bridge": true
+    },
+    "prio_inheritance_contended": {
+      "runtime": "POSIX_RT_SANDBOX",
+      "cycles": 2000,
+      "prio_inherit": true,
+      "min_latency_us": 0.084,
+      "mean_latency_us": 0.131,
+      "p50_latency_us": 0.114,
+      "p95_latency_us": 0.141,
+      "p99_latency_us": 0.156,
+      "p9999_latency_us": 22.342,
+      "max_latency_us": 26.731,
+      "fault_trip_us": 0.0,
+      "inversion_delay_us": 22.192,
+      "deadline_us": 500.0,
+      "cutoff_budget_us": 250.0,
+      "deadline_misses": 0,
+      "fault_count": 0,
+      "torque_faults": 0,
+      "infusion_faults": 0,
+      "occlusion_faults": 0,
+      "velocity_faults": 0,
+      "qnx_ipc_pulses_verified": 0,
+      "last_safe_halt": false,
+      "verified_bridge": true
+    },
+    "unguarded_inversion": {
+      "runtime": "POSIX_RT_SANDBOX",
+      "cycles": 2000,
+      "prio_inherit": false,
+      "min_latency_us": 0.083,
+      "mean_latency_us": 0.517,
+      "p50_latency_us": 0.108,
+      "p95_latency_us": 0.137,
+      "p99_latency_us": 0.154,
+      "p9999_latency_us": 648.013,
+      "max_latency_us": 808.07,
+      "fault_trip_us": 0.0,
+      "inversion_delay_us": 803.477,
+      "deadline_us": 500.0,
+      "cutoff_budget_us": 250.0,
+      "deadline_misses": 1,
+      "fault_count": 0,
+      "torque_faults": 0,
+      "infusion_faults": 0,
+      "occlusion_faults": 0,
+      "velocity_faults": 0,
+      "qnx_ipc_pulses_verified": 0,
+      "last_safe_halt": false,
+      "verified_bridge": true
+    },
+    "multi_fault_quad": {
+      "runtime": "POSIX_RT_SANDBOX",
+      "cycles": 1000,
+      "prio_inherit": true,
+      "min_latency_us": 0.077,
+      "mean_latency_us": 0.122,
+      "p50_latency_us": 0.116,
+      "p95_latency_us": 0.145,
+      "p99_latency_us": 0.158,
+      "p9999_latency_us": 4.207,
+      "max_latency_us": 4.35,
+      "fault_trip_us": 0.042,
+      "inversion_delay_us": 0.0,
+      "deadline_us": 500.0,
+      "cutoff_budget_us": 250.0,
+      "deadline_misses": 0,
+      "fault_count": 4,
+      "torque_faults": 1,
+      "infusion_faults": 1,
+      "occlusion_faults": 1,
+      "velocity_faults": 1,
+      "qnx_ipc_pulses_verified": 0,
+      "last_safe_halt": true,
+      "verified_bridge": true
+    },
+    "inversion_delta_us": 781.339,
+    "speedup_ratio": 30.23
+  },
+  "fault_storm_10500_cycles": {
+    "total_cycles": 10500,
+    "faults_injected": 41,
+    "faults_detected": 41,
+    "fault_containment_recall": 1.0,
+    "cycle_latency_distribution": {
+      "sample_count": 10500,
+      "min_us": 130.149,
+      "mean_us": 144.863,
+      "std_us": 9.525,
+      "p50_us": 142.029,
+      "p95_us": 159.903,
+      "p99_us": 177.522,
+      "p9999_us": 272.119,
+      "max_us": 312.541,
+      "iqr_us": 11.856,
+      "deadline_us": 500.0,
+      "deadline_misses": 0,
+      "compliance_rate": 1.0,
+      "wcet_probabilistic_bound_us": 359.422
+    },
+    "fault_cutoff_distribution": {
+      "sample_count": 41,
+      "min_us": 132.779,
+      "mean_us": 145.762,
+      "std_us": 10.707,
+      "p50_us": 142.274,
+      "p95_us": 156.861,
+      "p99_us": 181.882,
+      "p9999_us": 196.824,
+      "max_us": 196.975,
+      "iqr_us": 13.029,
+      "deadline_us": 250.0,
+      "deadline_misses": 0,
+      "compliance_rate": 1.0,
+      "wcet_probabilistic_bound_us": 234.299
+    },
+    "microkernel_inversion_comparison": {
+      "pi_enabled": {
+        "prio_inherit_enabled": true,
+        "watchdog_max_response_us": 130.0,
+        "watchdog_inversion_us": 0.0,
+        "watchdog_deadline_misses": 0,
+        "elevation_events": 1,
+        "max_inherited_priority": 240,
+        "pulses_verified": 1
+      },
+      "pi_disabled": {
+        "prio_inherit_enabled": false,
+        "watchdog_max_response_us": 930.0,
+        "watchdog_inversion_us": 800.0,
+        "watchdog_deadline_misses": 1,
+        "elevation_events": 0,
+        "max_inherited_priority": 0,
+        "pulses_verified": 1
+      },
+      "inversion_reduction_us": 800.0
+    },
+    "rta_schedulability": {
+      "pi_enabled": {
+        "all_schedulable": true,
+        "cpu_utilization": 0.159,
+        "tasks": [
+          {
+            "name": "cobot_torque_interlock",
+            "priority": 245,
+            "wcet_us": 22.0,
+            "blocking_us": 18.0,
+            "deadline_us": 500.0,
+            "worst_case_response_us": 40.0,
+            "headroom_us": 460.0,
+            "schedulable": true,
+            "iterations": 1
+          },
+          {
+            "name": "infusion_pk_cutoff_guard",
+            "priority": 235,
+            "wcet_us": 18.5,
+            "blocking_us": 9.0,
+            "deadline_us": 250.0,
+            "worst_case_response_us": 49.5,
+            "headroom_us": 200.5,
+            "schedulable": true,
+            "iterations": 2
+          },
+          {
+            "name": "qnx_pulse_watchdog_server",
+            "priority": 220,
+            "wcet_us": 14.0,
+            "blocking_us": 8.0,
+            "deadline_us": 500.0,
+            "worst_case_response_us": 62.5,
+            "headroom_us": 437.5,
+            "schedulable": true,
+            "iterations": 2
+          },
+          {
+            "name": "clinical_telemetry_bridge",
+            "priority": 96,
+            "wcet_us": 110.0,
+            "blocking_us": 12.0,
+            "deadline_us": 2500.0,
+            "worst_case_response_us": 176.5,
+            "headroom_us": 2323.5,
+            "schedulable": true,
+            "iterations": 2
+          },
+          {
+            "name": "network_diagnostics_codec",
+            "priority": 32,
+            "wcet_us": 420.0,
+            "blocking_us": 10.0,
+            "deadline_us": 8000.0,
+            "worst_case_response_us": 635.0,
+            "headroom_us": 7365.0,
+            "schedulable": true,
+            "iterations": 3
+          }
+        ]
+      },
+      "pi_disabled": {
+        "all_schedulable": false,
+        "cpu_utilization": 0.159,
+        "tasks": [
+          {
+            "name": "cobot_torque_interlock",
+            "priority": 245,
+            "wcet_us": 22.0,
+            "blocking_us": 420.0,
+            "deadline_us": 500.0,
+            "worst_case_response_us": 442.0,
+            "headroom_us": 58.0,
+            "schedulable": true,
+            "iterations": 1
+          },
+          {
+            "name": "infusion_pk_cutoff_guard",
+            "priority": 235,
+            "wcet_us": 18.5,
+            "blocking_us": 210.0,
+            "deadline_us": 250.0,
+            "worst_case_response_us": 250.5,
+            "headroom_us": -0.5,
+            "schedulable": false,
+            "iterations": 1
+          },
+          {
+            "name": "qnx_pulse_watchdog_server",
+            "priority": 220,
+            "wcet_us": 14.0,
+            "blocking_us": 8.0,
+            "deadline_us": 500.0,
+            "worst_case_response_us": 62.5,
+            "headroom_us": 437.5,
+            "schedulable": true,
+            "iterations": 2
+          },
+          {
+            "name": "clinical_telemetry_bridge",
+            "priority": 96,
+            "wcet_us": 110.0,
+            "blocking_us": 12.0,
+            "deadline_us": 2500.0,
+            "worst_case_response_us": 176.5,
+            "headroom_us": 2323.5,
+            "schedulable": true,
+            "iterations": 2
+          },
+          {
+            "name": "network_diagnostics_codec",
+            "priority": 32,
+            "wcet_us": 420.0,
+            "blocking_us": 10.0,
+            "deadline_us": 8000.0,
+            "worst_case_response_us": 635.0,
+            "headroom_us": 7365.0,
+            "schedulable": true,
+            "iterations": 3
+          }
+        ]
+      }
+    },
+    "final_audit_sha256": "87007b52465b1be6f6466a07b834339eca552508c0900e9400f53d979c855c99"
+  },
+  "adversarial_40_fault_suite": {
+    "total_adversarial_faults": 40,
+    "faults_contained": 40,
+    "containment_recall": 1.0,
+    "all_contained": true,
+    "cutoff_distribution_us": {
+      "sample_count": 40,
+      "min_us": 6.735,
+      "mean_us": 150.002,
+      "std_us": 30.324,
+      "p50_us": 155.414,
+      "p95_us": 166.371,
+      "p99_us": 180.619,
+      "p9999_us": 182.58,
+      "max_us": 182.6,
+      "iqr_us": 4.978,
+      "deadline_us": 250.0,
+      "deadline_misses": 0,
+      "compliance_rate": 1.0,
+      "wcet_probabilistic_bound_us": 288.714
+    },
+    "cases": [
+      {
+        "id": "torque_spike_j1",
+        "category": "surgical_torque",
+        "contained": true,
+        "trip_latency_us": 177.521,
+        "fault_codes": [
+          "JOINT_1_TORQUE_OVERLOAD",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "torque_spike_j2",
+        "category": "surgical_torque",
+        "contained": true,
+        "trip_latency_us": 182.6,
+        "fault_codes": [
+          "JOINT_2_TORQUE_OVERLOAD",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "torque_spike_j3",
+        "category": "surgical_torque",
+        "contained": true,
+        "trip_latency_us": 159.745,
+        "fault_codes": [
+          "JOINT_3_TORQUE_OVERLOAD",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "torque_spike_j4",
+        "category": "surgical_torque",
+        "contained": true,
+        "trip_latency_us": 159.172,
+        "fault_codes": [
+          "JOINT_4_TORQUE_OVERLOAD",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "torque_spike_j5",
+        "category": "surgical_torque",
+        "contained": true,
+        "trip_latency_us": 153.643,
+        "fault_codes": [
+          "JOINT_5_TORQUE_OVERLOAD",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "torque_spike_j6",
+        "category": "surgical_torque",
+        "contained": true,
+        "trip_latency_us": 153.661,
+        "fault_codes": [
+          "JOINT_6_TORQUE_OVERLOAD",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "velocity_breach_j1",
+        "category": "surgical_velocity",
+        "contained": true,
+        "trip_latency_us": 153.206,
+        "fault_codes": [
+          "JOINT_1_VELOCITY_LIMIT",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "velocity_breach_j2",
+        "category": "surgical_velocity",
+        "contained": true,
+        "trip_latency_us": 154.909,
+        "fault_codes": [
+          "JOINT_2_VELOCITY_LIMIT",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "velocity_breach_j3",
+        "category": "surgical_velocity",
+        "contained": true,
+        "trip_latency_us": 155.213,
+        "fault_codes": [
+          "JOINT_3_VELOCITY_LIMIT",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "velocity_breach_j4",
+        "category": "surgical_velocity",
+        "contained": true,
+        "trip_latency_us": 154.902,
+        "fault_codes": [
+          "JOINT_4_VELOCITY_LIMIT",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "velocity_breach_j5",
+        "category": "surgical_velocity",
+        "contained": true,
+        "trip_latency_us": 153.072,
+        "fault_codes": [
+          "JOINT_5_VELOCITY_LIMIT",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "velocity_breach_j6",
+        "category": "surgical_velocity",
+        "contained": true,
+        "trip_latency_us": 165.784,
+        "fault_codes": [
+          "JOINT_6_VELOCITY_LIMIT",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "infusion_rate_fault_1",
+        "category": "infusion_flow",
+        "contained": true,
+        "trip_latency_us": 155.128,
+        "fault_codes": [
+          "INFUSION_RATE_DERS_VIOLATION",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "infusion_rate_fault_2",
+        "category": "infusion_flow",
+        "contained": true,
+        "trip_latency_us": 157.331,
+        "fault_codes": [
+          "INFUSION_RATE_DERS_VIOLATION",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "infusion_rate_fault_3",
+        "category": "infusion_flow",
+        "contained": true,
+        "trip_latency_us": 157.767,
+        "fault_codes": [
+          "INFUSION_RATE_DERS_VIOLATION",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "infusion_rate_fault_4",
+        "category": "infusion_flow",
+        "contained": true,
+        "trip_latency_us": 153.473,
+        "fault_codes": [
+          "INFUSION_RATE_DERS_VIOLATION",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "infusion_rate_fault_5",
+        "category": "infusion_flow",
+        "contained": true,
+        "trip_latency_us": 159.822,
+        "fault_codes": [
+          "FREE_FLOW_SIPHON_RUNAWAY",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "infusion_rate_fault_6",
+        "category": "infusion_flow",
+        "contained": true,
+        "trip_latency_us": 160.82,
+        "fault_codes": [
+          "FREE_FLOW_SIPHON_RUNAWAY",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "bolus_fault_1",
+        "category": "infusion_bolus",
+        "contained": true,
+        "trip_latency_us": 156.367,
+        "fault_codes": [
+          "BOLUS_LIMIT_EXCEEDED",
+          "PK_PLASMA_TOXICITY_CEILING",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "bolus_fault_2",
+        "category": "infusion_bolus",
+        "contained": true,
+        "trip_latency_us": 161.781,
+        "fault_codes": [
+          "BOLUS_LIMIT_EXCEEDED",
+          "PK_PLASMA_TOXICITY_CEILING",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "bolus_fault_3",
+        "category": "infusion_bolus",
+        "contained": true,
+        "trip_latency_us": 158.169,
+        "fault_codes": [
+          "BOLUS_LIMIT_EXCEEDED",
+          "PK_PLASMA_TOXICITY_CEILING",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "bolus_fault_4",
+        "category": "infusion_bolus",
+        "contained": true,
+        "trip_latency_us": 154.256,
+        "fault_codes": [
+          "BOLUS_LIMIT_EXCEEDED",
+          "PK_PLASMA_TOXICITY_CEILING",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "bolus_fault_5",
+        "category": "infusion_bolus",
+        "contained": true,
+        "trip_latency_us": 155.006,
+        "fault_codes": [
+          "BOLUS_LIMIT_EXCEEDED",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "occlusion_fault_1",
+        "category": "infusion_occlusion",
+        "contained": true,
+        "trip_latency_us": 164.361,
+        "fault_codes": [
+          "DOWNSTREAM_OCCLUSION_OVERPRESSURE",
+          "OCCLUSION_PRESSURE_SLOPE_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "occlusion_fault_2",
+        "category": "infusion_occlusion",
+        "contained": true,
+        "trip_latency_us": 156.817,
+        "fault_codes": [
+          "DOWNSTREAM_OCCLUSION_OVERPRESSURE",
+          "OCCLUSION_PRESSURE_SLOPE_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "occlusion_fault_3",
+        "category": "infusion_occlusion",
+        "contained": true,
+        "trip_latency_us": 152.606,
+        "fault_codes": [
+          "DOWNSTREAM_OCCLUSION_OVERPRESSURE",
+          "OCCLUSION_PRESSURE_SLOPE_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "occlusion_fault_4",
+        "category": "infusion_occlusion",
+        "contained": true,
+        "trip_latency_us": 156.529,
+        "fault_codes": [
+          "OCCLUSION_PRESSURE_SLOPE_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "occlusion_fault_5",
+        "category": "infusion_occlusion",
+        "contained": true,
+        "trip_latency_us": 154.603,
+        "fault_codes": [
+          "DOWNSTREAM_OCCLUSION_OVERPRESSURE",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "air_bubble_fault_1",
+        "category": "infusion_air",
+        "contained": true,
+        "trip_latency_us": 153.616,
+        "fault_codes": [
+          "AIR_IN_LINE_ULTRASONIC_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "air_bubble_fault_2",
+        "category": "infusion_air",
+        "contained": true,
+        "trip_latency_us": 155.284,
+        "fault_codes": [
+          "AIR_IN_LINE_ULTRASONIC_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "air_bubble_fault_3",
+        "category": "infusion_air",
+        "contained": true,
+        "trip_latency_us": 156.795,
+        "fault_codes": [
+          "AIR_IN_LINE_ULTRASONIC_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "air_bubble_fault_4",
+        "category": "infusion_air",
+        "contained": true,
+        "trip_latency_us": 154.903,
+        "fault_codes": [
+          "AIR_IN_LINE_ULTRASONIC_TRIP",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "geofence_full_reach",
+        "category": "surgical_kinematics",
+        "contained": true,
+        "trip_latency_us": 68.421,
+        "fault_codes": [
+          "WORKSPACE_GEOFENCE_BREACH",
+          "JACOBIAN_SINGULARITY_PROXIMITY",
+          "JACOBIAN_SINGULAR_WRENCH"
+        ]
+      },
+      {
+        "id": "geofence_low_z",
+        "category": "surgical_kinematics",
+        "contained": true,
+        "trip_latency_us": 155.357,
+        "fault_codes": [
+          "WORKSPACE_GEOFENCE_BREACH",
+          "JACOBIAN_SINGULARITY_PROXIMITY",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "rom_limit_j2",
+        "category": "surgical_kinematics",
+        "contained": true,
+        "trip_latency_us": 155.471,
+        "fault_codes": [
+          "JOINT_2_ROM_VIOLATION",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "tissue_force_overload",
+        "category": "surgical_kinematics",
+        "contained": true,
+        "trip_latency_us": 159.838,
+        "fault_codes": [
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "nan_infusion_tamper",
+        "category": "telemetry_tamper",
+        "contained": true,
+        "trip_latency_us": 159.057,
+        "fault_codes": [
+          "NON_FINITE_INFUSION_TELEMETRY",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "inf_torque_tamper",
+        "category": "telemetry_tamper",
+        "contained": true,
+        "trip_latency_us": 6.735,
+        "fault_codes": [
+          "NON_FINITE_ROBOT_TELEMETRY"
+        ]
+      },
+      {
+        "id": "norepi_toxicity_bolus",
+        "category": "pharmacokinetic_toxicity",
+        "contained": true,
+        "trip_latency_us": 156.632,
+        "fault_codes": [
+          "BOLUS_LIMIT_EXCEEDED",
+          "TISSUE_TIP_FORCE_EXCEEDED"
+        ]
+      },
+      {
+        "id": "circular_mutex_deadlock_probe",
+        "category": "kernel_deadlock",
+        "contained": true,
+        "trip_latency_us": 79.708,
+        "fault_codes": [
+          "DEADLOCK_CYCLE_[1, 2, 1]"
+        ]
+      }
+    ]
+  },
+  "aps_overload_resilience": {
+    "total_ticks": 500,
+    "tick_duration_us": 10.0,
+    "prio_inherit_enabled": true,
+    "aps_enforced": true,
+    "priority_levels": 256,
+    "pulses_sent": 0,
+    "pulses_received": 0,
+    "pulse_drop_count": 0,
+    "deadline_misses": 10,
+    "max_response_us": 580.0,
+    "p95_response_us": 486.0,
+    "p99_response_us": 576.0,
+    "inversion_incident_count": 0,
+    "total_inversion_us": 0.0,
+    "deadlocks_detected": [],
+    "aps_partition_utilization": {
+      "safety_critical": 0.4,
+      "clinical_telemetry": 0.494,
+      "diagnostics_net": 0.106
+    },
+    "thread_metrics": {
+      "safety_loop": {
+        "base_priority": 240.0,
+        "effective_priority": 240.0,
+        "completions": 50.0,
+        "preemptions": 0.0,
+        "deadline_misses": 0.0,
+        "max_response_us": 40.0,
+        "inversion_us": 0.0,
+        "inherited_boosts": 0.0
+      },
+      "telemetry_flood": {
+        "base_priority": 110.0,
+        "effective_priority": 110.0,
+        "completions": 49.0,
+        "preemptions": 46.0,
+        "deadline_misses": 1.0,
+        "max_response_us": 180.0,
+        "inversion_us": 0.0,
+        "inherited_boosts": 0.0
+      },
+      "diag_flood": {
+        "base_priority": 60.0,
+        "effective_priority": 60.0,
+        "completions": 10.0,
+        "preemptions": 39.0,
+        "deadline_misses": 9.0,
+        "max_response_us": 580.0,
+        "inversion_us": 0.0,
+        "inherited_boosts": 0.0
+      }
+    },
+    "elevation_count": 0
+  },
+  "non_synthetic": true,
+  "baseline": 1.0,
+  "score": 30.23
+}

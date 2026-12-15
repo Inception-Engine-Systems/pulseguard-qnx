@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseGuard QNX v2.0 | Medical Infusion &amp; Surgical Cobot Safety Oscilloscope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    :root {
+      --pg-space-xs: 4px;
+      --pg-space-sm: 8px;
+      --pg-space-md: 13px;
+      --pg-space-lg: 21px;
+      --pg-space-xl: 34px;
+      --pg-space-2xl: 55px;
+    }
+    body.pg-oscilloscope-surface {
+      background-color: #0D1113;
+      background-image: radial-gradient(circle at 12% 14%, rgba(24, 201, 158, 0.09), transparent 46%);
+      color: #EDF4F2;
+      font-family: "Space Grotesk", sans-serif;
+    }
+    .pg-kicker,
+    .pg-badge-mono {
+      font-family: "JetBrains Mono", monospace;
+    }
+    header.pg-header {
+      min-width: 0;
+    }
+  </style>
+  <!--PG_RUNTIME_BOOTSTRAP-->
+</head>
+<body class="pg-oscilloscope-surface">
+  <div class="pg-shell">
+    <header class="pg-header">
+      <div class="pg-brand">
+        <div class="pg-brand-mark" aria-hidden="true"></div>
+        <div class="pg-brand-text">
+          <h1 class="pg-title">PulseGuard QNX</h1>
+          <span class="pg-sub">QNX Neutrino 8.0 Dual-Domain Safety Oscilloscope</span>
+        </div>
+      </div>
+      <div class="pg-actions" role="toolbar" aria-label="Watchdog Telemetry Controls">
+        <button id="pg-run-nominal" class="pg-btn pg-btn-primary" data-intent="primary" type="button">Run Nominal Sweep</button>
+        <button id="pg-fault-torque" class="pg-btn pg-btn-alert" type="button">Torque Overload</button>
+        <button id="pg-fault-infusion" class="pg-btn pg-btn-alert" type="button">Infusion / Occlusion</button>
+        <button id="pg-fault-prio" class="pg-btn" type="button">Compare PI Inversion</button>
+        <button id="pg-bench-btn" class="pg-btn" type="button">Benchmarks</button>
+        <button id="pg-export-btn" class="pg-btn" type="button">Export JSON</button>
+        <button id="pg-reset-btn" class="pg-btn" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main class="pg-main">
+      <section class="pg-column pg-scope-col" aria-label="Dual-Trace Medical Oscilloscope">
+        <div class="pg-panel-block pg-hero-block">
+          <div class="pg-kicker-row">
+            <p class="pg-kicker"><span class="pg-beacon"></span>Hard-Realtime Safety Arbiter</p>
+            <span id="pg-runtime-badge" class="pg-badge-mono">STANDBY</span>
+          </div>
+          <h2 class="pg-headline">Sub-millisecond surgical torque &amp; ICU infusion containment.</h2>
+          <p class="pg-copy">Enforces +/-18.0 Nm 6-DOF Jacobian cobot bounds and two-compartment Propofol DERS infusion limits inside a deterministic 500 us QNX pulse deadline and &lt;250 us solenoid cutoff.</p>
+        </div>
+
+        <div class="pg-scope-frame">
+          <div class="pg-scope-legend">
+            <span class="pg-leg-item"><i class="pg-swatch-emerald"></i>Cobot J1 Torque (Nm)</span>
+            <span class="pg-leg-item"><i class="pg-swatch-cyan"></i>Infusion Flow (mL/hr)</span>
+            <span id="pg-probe-readout" class="pg-probe-readout">Probe: Sweep active trace</span>
+          </div>
+          <canvas id="pg-scope-canvas" aria-label="Dual-channel medical infusion and surgical cobot torque oscilloscope"></canvas>
+        </div>
+
+        <div class="pg-kpi-row">
+          <div class="pg-kpi">
+            <div class="pg-kpi-label">P99 / MAX LATENCY</div>
+            <div id="pg-kpi-latency" class="pg-kpi-value">Standby</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-label">DEADLINE BUDGET</div>
+            <div id="pg-kpi-misses" class="pg-kpi-value">0 / 500 us</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-label">INTERLOCK STATE</div>
+            <div id="pg-kpi-interlock" class="pg-kpi-value">Unarmed</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-label">JACOBIAN KAPPA / PK Cp</div>
+            <div id="pg-kpi-domain" class="pg-kpi-value">1.0 / 0.00</div>
+          </div>
+        </div>
+
+        <div class="pg-ai-callout" aria-live="polite">
+          <div class="pg-kicker"><span class="pg-beacon"></span>Clinical Watchdog Diagnostic</div>
+          <div id="pg-ai-brief">Watchdog awaiting operator trigger. Launch Nominal Sweep or inject a fault above.</div>
+        </div>
+      </section>
+
+      <section class="pg-column pg-ledger-col" aria-label="Kernel Telemetry and Event Ledger">
+        <div class="pg-panel-block pg-aps-block">
+          <div class="pg-kicker-row">
+            <p class="pg-kicker">QNX APS Partitions &amp; Priority Inheritance</p>
+            <span id="pg-pi-badge" class="pg-badge-mono">PTHREAD_PRIO_INHERIT</span>
+          </div>
+          <div class="pg-aps-bars" id="pg-aps-bars">
+            <div class="pg-aps-row">
+              <span>safety_critical (65% floor)</span>
+              <div class="pg-bar-track"><div class="pg-bar-fill" style="width: 65%"></div></div>
+              <span class="pg-aps-pct">65%</span>
+            </div>
+            <div class="pg-aps-row">
+              <span>clinical_telemetry (25%)</span>
+              <div class="pg-bar-track"><div class="pg-bar-fill pg-bar-muted" style="width: 25%"></div></div>
+              <span class="pg-aps-pct">25%</span>
+            </div>
+            <div class="pg-aps-row">
+              <span>diagnostics_net (10%)</span>
+              <div class="pg-bar-track"><div class="pg-bar-fill pg-bar-muted" style="width: 10%"></div></div>
+              <span class="pg-aps-pct">10%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pg-panel-block pg-ledger-block">
+          <div class="pg-kicker-row">
+            <p class="pg-kicker">Deterministic Cycle &amp; Pulse Ledger</p>
+            <span id="pg-audit-hash" class="pg-badge-mono">SHA256: STANDBY</span>
+          </div>
+          <div id="pg-event-log" class="pg-event-log"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pg-footer">
+      <span>Zero-Login Cockpit | QNX Neutrino 8.0 + Raspberry Pi 5 + 6-DOF Jacobian + 2-Comp PK</span>
+      <span>Medical Oscilloscope Edition | Apache-2.0 License</span>
+    </footer>
+  </div>
+
+  <div id="pg-drawer-backdrop" class="pg-drawer-backdrop" hidden>
+    <aside class="pg-drawer" role="dialog" aria-modal="true" aria-labelledby="pg-drawer-title">
+      <div class="pg-drawer-head">
+        <div>
+          <p class="pg-kicker">Empirical Proof-of-Work</p>
+          <h3 id="pg-drawer-title" class="pg-drawer-title">WCET, Priority Inheritance &amp; Adversarial Fault Recall</h3>
+        </div>
+        <button id="pg-close-drawer" class="pg-btn" type="button">Close</button>
+      </div>
+      <div id="pg-drawer-body" class="pg-drawer-body"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

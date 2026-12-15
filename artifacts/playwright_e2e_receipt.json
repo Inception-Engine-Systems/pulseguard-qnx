@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "project": "pulseguard-qnx",
+  "contest_id": "qnx-global-2026",
+  "passed": true,
+  "non_synthetic": true,
+  "browser": "chromium-headless",
+  "measured_at_utc": "2026-12-15T02:00:45Z",
+  "duration_ms": 8429.17,
+  "viewports_count": 7,
+  "console_errors": [],
+  "page_errors": [],
+  "local_failed_requests": [],
+  "viewports_tested": [
+    {
+      "viewport": "mobile_portrait_360x640",
+      "width": 360,
+      "height": 640,
+      "passed": true,
+      "overflow_px": 0,
+      "innerWidth": 360,
+      "innerHeight": 640,
+      "scrollWidth": 360,
+      "scrollHeight": 1595,
+      "visibleButtons": 7,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile_safari_390x844",
+      "width": 390,
+      "height": 844,
+      "passed": true,
+      "overflow_px": 0,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 1510,
+      "visibleButtons": 7,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "tablet_portrait_768x1024",
+      "width": 768,
+      "height": 1024,
+      "passed": true,
+      "overflow_px": 0,
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1148,
+      "visibleButtons": 7,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "tablet_landscape_1024x768",
+      "width": 1024,
+      "height": 768,
+      "passed": true,
+      "overflow_px": 0,
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "visibleButtons": 7,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "laptop_1280x800",
+      "width": 1280,
+      "height": 800,
+      "passed": true,
+      "overflow_px": 0,
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "scrollWidth": 1280,
+      "scrollHeight": 800,
+      "visibleButtons": 7,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "passed": true,
+      "overflow_px": 0,
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "visibleButtons": 7,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "uhd_4k_3840x2160",
+      "width": 3840,
+      "height": 2160,
+      "passed": true,
+      "overflow_px": 0,
+      "innerWidth": 3840,
+      "innerHeight": 2160,
+      "scrollWidth": 3840,
+      "scrollHeight": 2160,
+      "visibleButtons": 7,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "assertions": [
+    {
+      "name": "standby_unarmed_state",
+      "passed": true
+    },
+    {
+      "name": "nominal_sweep_live_c11",
+      "passed": true,
+      "latency": "0.232 / 7.994 us"
+    },
+    {
+      "name": "torque_overload_safe_halt",
+      "passed": true
+    },
+    {
+      "name": "occlusion_cutoff_safe_halt",
+      "passed": true
+    },
+    {
+      "name": "priority_inheritance_toggle",
+      "passed": true,
+      "states": [
+        "PTHREAD_PRIO_INHERIT",
+        "PTHREAD_PRIO_NONE"
+      ]
+    },
+    {
+      "name": "benchmarks_drawer_open_close",
+      "passed": true,
+      "cards": 4,
+      "drawer_overflow_px": 0
+    },
+    {
+      "name": "reset_restores_standby",
+      "passed": true
+    }
+  ]
+}
